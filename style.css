@@ -173,3 +173,8 @@ html,body{overflow-x:clip}
 .wl-ok{color:var(--pos)}
 .wl-bad{color:#c0392b}
 .wl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* App Store, Google Play and the web, side by side (Support) */
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
+.stores .btn{text-align:center;white-space:nowrap}
+.stores .btn:last-child{grid-column:1/-1}
