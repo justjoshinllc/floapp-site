@@ -178,3 +178,7 @@ html,body{overflow-x:clip}
 .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
 .stores .btn{text-align:center;white-space:nowrap}
 .stores .btn:last-child{grid-column:1/-1}
+
+/* The two store badges, same height, side by side */
+.badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.badges img{height:clamp(44px,12vw,52px);width:auto;display:block}
