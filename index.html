@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flo · Know what's safe to spend, and what's coming</title>
-<meta name="description" content="Flo shows your checking balance day by day: today, the low point, every bill and paycheck on its date. New charges get one tap from you. Read-only, through Plaid. On iPhone, Android and the web.">
+<title>Flo · Know what's safe to spend. Every day.</title>
+<meta name="description" content="Flo puts every bill, paycheck and card payment on its day, so you see your checking balance before it happens. Read-only through Plaid. 30 days free, then $5.99 a month. On iPhone, Android and the web.">
 <link rel="canonical" href="https://floapp.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='gBrand' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%230f8a4b'/%3E%3Cstop offset='1' stop-color='%232f6feb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 14 C 19.1 6, 28.9 22, 43 14' fill='none' stroke='url(%23gBrand)' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M5 25 C 19.1 17, 28.9 33, 43 25' fill='none' stroke='url(%23gBrand)' stroke-width='4' stroke-linecap='round' opacity='.6'/%3E%3Cpath d='M5 36 C 19.1 28, 28.9 44, 43 36' fill='none' stroke='url(%23gBrand)' stroke-width='3' stroke-linecap='round' opacity='.3'/%3E%3C/svg%3E">
-<meta property="og:title" content="Flo · Know what's safe to spend, and what's coming">
-<meta property="og:description" content="Your checking balance day by day: today, the low point, every bill and paycheck on its date. New charges get one tap from you. Read-only, through Plaid.">
+<meta property="og:title" content="Flo · Know what's safe to spend. Every day.">
+<meta property="og:description" content="Flo puts every bill, paycheck and card payment on its day, so you see your checking balance before it happens.">
 <meta property="og:url" content="https://floapp.app/">
 <meta property="og:site_name" content="Flo">
 <meta property="og:image" content="https://floapp.app/img/home-hero.png">
@@ -155,6 +155,209 @@ footer a.ig svg{flex:none}
   .band{padding-block:52px}
 }
 @media (max-width:480px){ .days{grid-template-columns:1fr} }
+
+/* ---- the homepage: one promise, the app on its day, Flo's characters ---- */
+:root{--warn-ink:#a4730a}
+@media (prefers-color-scheme: dark){:root{--warn-ink:#e0b23e}}
+body{font-size:17px}
+.lede{font-size:20px}
+.eyebrow{font-size:14px}
+.links a{font-size:16px}
+.note{font-size:15px}
+footer{font-size:15px}
+.hero h1{font-size:52px}
+.go{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn.big{padding:15px 26px;font-size:17px;border-radius:13px}
+.getapp,.also-on{font-size:16px;font-weight:600}
+.also-on{font-weight:400;color:var(--sub)}
+.phoneonly{display:none}
+.badge{height:54px;display:block}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:var(--sub)}
+.trust span::before{content:"\2713";color:var(--pos);font-weight:700;margin-right:6px}
+.trust.c,.go.c,.stores.c{justify-content:center}
+
+/* characters */
+.ch{position:absolute;pointer-events:none;overflow:visible;filter:drop-shadow(0 8px 14px rgba(20,23,28,.18))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes spin{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-6px) scaleX(.35)}}
+@keyframes shake{0%,100%{transform:rotate(var(--r,0deg))}25%{transform:rotate(calc(var(--r,0deg) - 4deg))}75%{transform:rotate(calc(var(--r,0deg) + 4deg))}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.sway{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.sway2{animation:sway 4.6s ease-in-out infinite reverse;transform-origin:50% 100%}
+.spin{animation:spin 2.6s ease-in-out infinite}
+.shake{animation:shake 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.bob,.sway,.sway2,.spin,.shake{animation:none}}
+
+/* hero phone */
+.stage{position:relative;width:min(100%,390px);margin:0 auto}
+.ch-hero{width:150px;height:108px;left:-104px;bottom:-34px;--r:-12deg;z-index:2}
+.ch-balloon{width:74px;height:126px;right:-48px;top:-34px;z-index:2}
+.ch-balloon2{width:52px;height:88px;right:14px;top:-58px;z-index:1}
+.device{position:relative;border-radius:40px;border:1px solid var(--line);background:linear-gradient(180deg,var(--pos-weak),var(--accent-weak));padding:22px 14px 24px;display:grid;gap:12px;box-shadow:0 24px 60px rgba(20,23,28,.14);font-size:15px}
+.ph-top{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 4px;gap:8px}
+.ph-top b{font-size:17px}
+.ph-pill{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ph-pill.blue{background:var(--accent);border-color:var(--accent);color:#fff}
+.ph-pill.blue i{font-style:normal;background:#fff;color:var(--accent);border-radius:9px;padding:0 7px;margin-left:4px;font-size:13px}
+.pl{color:var(--ink);font-weight:700}
+.ph-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+.chk{gap:0;padding:6px 14px}
+.chkrow{display:grid;grid-template-columns:18px 78px 1fr;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.chkrow:first-child{border-top:0}
+.ok{color:var(--pos);font-weight:800}.cil{color:var(--sub)}.chkrow b{font-size:15px}
+.ph-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ttl{display:flex;align-items:center;gap:8px}
+.ttl b{font-size:17px}
+.ttl .sub,.dc .sub{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.ico{width:34px;height:25px;flex:none;overflow:visible}
+.ico.tall{width:26px;height:44px}
+.ph-link{color:var(--accent);font-size:14px;font-weight:600;white-space:nowrap}
+.bank b{font-size:17px}.bank span{color:var(--sub);font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--bg);border-radius:12px;padding:10px 12px}
+.tile .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.tile .v{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.tile .s{font-size:13.5px;color:var(--sub)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:12px;padding:3px;font-size:14px;font-weight:600;color:var(--sub);text-align:center;align-items:center}
+.seg span{padding:6px 4px;border-radius:9px;line-height:1.25}.seg .on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.chead{display:flex;justify-content:space-between;font-size:13.5px;color:var(--sub)}.chead b{letter-spacing:.06em}
+.readout{font-size:14.5px;font-weight:700;color:var(--ink);margin:-4px 0 -6px}
+.mini{width:100%;height:auto;display:block}
+.owed{text-align:right;background:var(--bg);border-radius:12px;padding:5px 12px;display:grid;flex:none}
+.owed b{font-size:22px;font-weight:800}.owed span{font-size:13.5px;color:var(--sub);margin-top:-3px}
+
+/* problem */
+.center{text-align:center}
+.center h2{max-width:28ch;margin:0 auto}
+h2 .w{color:var(--warn-ink)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px;margin:44px auto 22px;text-align:left}
+.vcard{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:22px 20px 18px}
+.vcard.warn{border-color:var(--warn-ink);box-shadow:0 0 0 3px var(--warn-weak)}
+.ch-card{width:96px;height:70px;right:-18px;top:-34px;--r:8deg}
+.vcard.warn .ch-card{--r:-6deg}
+.vk{font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
+.vv{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.vv.pos{color:var(--pos)} .vv.low{color:var(--warn-ink)}
+.vs-s{color:var(--sub);font-size:16px;margin-top:2px}
+.lede.c{margin:0 auto;color:var(--ink);font-weight:600}
+
+/* steps */
+.steps .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:16px;background:var(--accent);color:#fff;font-size:15px;letter-spacing:0}
+.step{border-top:0;padding-top:0}
+.step p{font-size:17px}
+
+/* drawn app cards */
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:36px 28px;margin-top:28px;align-items:start}
+.feats figure{margin:0}
+.feats figcaption{margin-top:14px;display:grid;gap:3px}
+.feats figcaption b{font-size:19px}
+.feats figcaption span{color:var(--sub);font-size:17px;line-height:1.45}
+.more{margin-top:24px;color:var(--sub);font-size:17px}
+.dc{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 18px;display:grid;gap:12px;box-shadow:0 10px 30px rgba(20,23,28,.06);font-size:15px}
+.band.alt .dc{background:var(--card)}
+.mh{display:flex;justify-content:space-between;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--sub);padding-bottom:4px;border-bottom:1px solid var(--line)}
+.mr{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:4px 0 4px 10px;border-left:3px solid var(--accent);font-variant-numeric:tabular-nums}
+.mr .md{color:var(--sub);font-size:15px}
+.mn{display:grid}.mn b{font-size:16px;font-weight:600}.mn>span{font-size:13.5px;color:var(--sub)}
+.mv{display:grid;text-align:right}.mv b{font-size:16px}.mv span{font-size:14px;font-weight:700;color:var(--sub)}
+.mr.lo{background:var(--accent-weak);border-radius:0 10px 10px 0;padding-block:8px}
+.tg{font-style:normal;display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 7px;border-radius:6px;margin-right:4px}
+.tg.acc{color:var(--accent);background:var(--accent-weak)}.tg.pos{color:var(--pos);background:var(--pos-weak)}
+.tg.lowtag{color:#fff;background:var(--accent)}
+.pos{color:var(--pos)}.acc{color:var(--accent)}
+.rel{padding-top:18px}
+.ch-tie{width:56px;height:96px;right:-22px;top:-92px;z-index:2}
+.dc-b{font-size:17px;font-weight:800}
+.dc-k{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--sub);margin-bottom:-6px}
+.cr{display:flex;align-items:center;gap:12px}
+.cr.due{background:var(--accent-weak);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:14px;padding:10px 12px}
+.dt{width:48px;text-align:center;background:var(--accent);border-radius:10px;padding:4px 0;display:grid;line-height:1.15;flex:none}
+.dt span{font-size:12px;font-weight:800;color:#fff;letter-spacing:.05em}.dt b{font-size:20px;color:#fff}
+.cn{flex:1;display:grid}.cn b{font-size:16px}.cn span{font-size:14px;color:var(--sub)}.cn span.pos{color:var(--pos);font-weight:600}
+.ca{font-size:19px;font-weight:800}
+.ab{display:grid;text-align:right}.ab span{font-size:13.5px;color:var(--sub)}.ab b{font-size:18px}
+.sr1{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:15px}
+.sr2{display:flex;justify-content:space-between;font-size:18px;margin-top:-4px}.sr2 b{font-weight:700}.sr2 b+b{font-weight:800}
+.an{display:flex;gap:10px;align-items:flex-start;background:var(--accent-weak);border-radius:12px;padding:11px 13px}
+.an .ar{color:var(--accent);font-weight:800}.an div{display:grid}.an b{color:var(--accent);font-size:16px}.an span{color:var(--sub);font-size:14px}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bt span{text-align:center;border:1px solid var(--line);border-radius:11px;padding:10px;font-weight:700;background:var(--card)}
+.bt .b1{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* safe */
+.safehead{display:flex;align-items:center;gap:18px;position:relative}
+.ch-safe{position:relative;width:92px;height:66px;--r:10deg}
+.safe{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px}
+.safe li{border-top:1px solid var(--line);padding-top:12px;color:var(--sub);font-size:17px}
+.safe li b{display:block;color:var(--ink);font-size:18px}
+
+/* price */
+.prices{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;max-width:660px;margin-top:24px}
+.pc{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:20px 22px;display:grid;gap:6px;align-content:start}
+.pc.main{border:2px solid var(--accent);background:var(--card)}
+.ch-price{width:110px;height:80px;right:-30px;top:-46px;--r:12deg}
+.ptw{position:relative;justify-self:start}
+.ch-pt{width:38px;height:64px;left:-4px;top:-58px}
+
+.pk{font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
+.pv{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.pv small{font-size:18px;font-weight:600;color:var(--sub)}
+.py{color:var(--sub);font-size:16px;margin-top:-4px}
+.pc p{color:var(--sub);font-size:17px}
+.pt{justify-self:start;background:var(--pos-weak);color:var(--pos);font-weight:700;font-size:15px;border-radius:8px;padding:4px 10px;margin-top:4px}
+
+.sh2{position:relative;display:flex;align-items:flex-end;gap:14px}
+.ch-steps{position:relative;width:46px;height:78px;margin-left:10px;top:-6px}
+.ch-steps2{position:relative;width:38px;height:64px;margin-left:-14px;top:-20px}
+.ch-q{position:relative;width:40px;height:68px;margin-left:6px;top:-8px}
+/* questions + end */
+.narrow{max-width:720px}
+.narrow .sh2{margin-bottom:16px}
+summary{font-size:18px}
+.party{position:relative;height:160px;width:360px;margin:0 auto 6px}
+.ch-end{width:170px;height:122px;left:95px;top:26px;--r:-4deg}
+.ch-b1{width:60px;height:102px;left:20px;top:0}
+.ch-b2{width:52px;height:88px;right:20px;top:22px}
+.ch-b3{width:40px;height:68px;right:0;top:0}
+.stores.c{display:flex;gap:12px;margin-top:18px}
+.stores.c img{height:48px}
+.band.alt .go.c{margin-top:24px}
+.trust.c{margin-top:16px}
+
+main{overflow-x:clip}
+.nw{white-space:nowrap}
+.device>*{min-width:0}
+@media (max-width:860px){
+  header.nav{position:relative}
+  header.nav .links{width:100%;margin-left:-11px}
+  header.nav .links a.signin{position:absolute;top:16px;right:max(16px,env(safe-area-inset-right,0px));margin:0}
+  .device{padding:18px 10px 20px;font-size:14px}
+  .ph-top{gap:4px}.ph-top b{font-size:16px}
+  .ph-pill{font-size:13px;padding:5px 8px}
+  .ph-card{padding:12px}
+  .ttl b{font-size:16px}.ph-link{font-size:13px}
+  .chkrow{grid-template-columns:16px 70px 1fr;gap:6px}.chkrow b{font-size:14px}
+  .tile{padding:9px 10px}.tile .v{font-size:21px}
+  .owed b{font-size:20px}
+
+  .hero h1{font-size:38px}.lede{font-size:18px}
+  .desk{display:none}.phoneonly{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .vs{grid-template-columns:1fr;gap:34px}
+  .feats{grid-template-columns:1fr}
+  .safe{grid-template-columns:1fr}
+  .prices{grid-template-columns:1fr;gap:40px}
+  .vv{font-size:30px}
+  .stage{width:min(100% - 40px,390px)}
+  .ch-hero{width:110px;height:80px;left:auto;right:-14px;bottom:-62px;top:auto;--r:10deg}
+  .ch-balloon{right:-22px;top:-50px;width:60px;height:102px}
+  .ch-balloon2{right:30px;top:-62px;width:44px;height:75px}
+  .ch-tie{right:-4px;top:-94px}
+  .feats figure:nth-child(2){margin-top:70px}
+  .stage{margin-top:84px}
+  .ch-balloon{top:-104px}
+  .ch-price{right:-6px}
+}
 </style>
 </head>
 <body>
@@ -162,194 +365,267 @@ footer a.ig svg{flex:none}
   <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><defs><linearGradient id="gBrand" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0f8a4b"/><stop offset="1" stop-color="#2f6feb"/></linearGradient></defs><path d="M5 14 C 19.1 6, 28.9 22, 43 14" fill="none" stroke="url(#gBrand)" stroke-width="5" stroke-linecap="round"/><path d="M5 25 C 19.1 17, 28.9 33, 43 25" fill="none" stroke="url(#gBrand)" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="M5 36 C 19.1 28, 28.9 44, 43 36" fill="none" stroke="url(#gBrand)" stroke-width="3" stroke-linecap="round" opacity=".3"/></svg><span>flo</span></a>
   <nav class="links"><a href="/" aria-current="page">Home</a><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a class="signin" href="https://app.floapp.app">Sign in</a></nav>
 </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="brandG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f8a4b"/><stop offset="1" stop-color="#2f6feb"/></linearGradient>
+    <linearGradient id="brandG2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6feb"/><stop offset="1" stop-color="#3fb27a"/></linearGradient>
+    <linearGradient id="barG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0"><stop offset="0" stop-color="#1f9a5a"/><stop offset="1" stop-color="#2f6feb"/></linearGradient>
+    <symbol id="bill" viewBox="-140 -100 280 200">
+      <rect x="-120" y="-56" width="240" height="140" rx="16" fill="#2f7f49"/>
+      <rect x="-18" y="-56" width="36" height="140" fill="#f3bb62"/>
+      <rect x="-120" y="-80" width="240" height="140" rx="16" fill="#5fbd7b"/>
+      <text x="-62" y="30" text-anchor="middle" font-weight="800" font-size="120" fill="#358c51" font-family="-apple-system,system-ui,sans-serif">$</text>
+      <text x="62" y="30" text-anchor="middle" font-weight="800" font-size="120" fill="#358c51" font-family="-apple-system,system-ui,sans-serif">$</text>
+      <rect x="-18" y="-80" width="36" height="140" fill="#fdebb8"/>
+    </symbol>
+    <symbol id="eye" viewBox="-30 -45 60 75"><circle r="26" fill="#fff"/><circle r="16" fill="#1b3023"/><circle cx="-5" cy="-5" r="5" fill="#fff"/><path d="M-24 -38 q24 -14 48 0" stroke="#1b3023" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+    <!-- Flo's cash, three moods -->
+    <symbol id="cash-happy" viewBox="-140 -100 280 200">
+      <use href="#bill" x="-140" y="-100" width="280" height="200"/>
+      <use href="#eye" x="-72" y="-67" width="60" height="75"/><use href="#eye" x="12" y="-67" width="60" height="75"/>
+      <path d="M-36 16 h72 q0 36 -36 36 q-36 0 -36 -36z" fill="#1b3023"/><rect x="-34" y="16" width="68" height="10" fill="#fff"/>
+    </symbol>
+    <symbol id="cash-wink" viewBox="-140 -100 280 200">
+      <use href="#bill" x="-140" y="-100" width="280" height="200"/>
+      <use href="#eye" x="-72" y="-67" width="60" height="75"/>
+      <path d="M20 -20 q22 -20 44 0" stroke="#1b3023" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M18 -60 q24 -14 48 0" stroke="#1b3023" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-36 16 h72 q0 36 -36 36 q-36 0 -36 -36z" fill="#1b3023"/><rect x="-34" y="16" width="68" height="10" fill="#fff"/>
+    </symbol>
+    <symbol id="cash-worried" viewBox="-140 -100 280 200">
+      <use href="#bill" x="-140" y="-100" width="280" height="200"/>
+      <use href="#eye" x="-72" y="-67" width="60" height="75"/><use href="#eye" x="12" y="-67" width="60" height="75"/>
+      <path d="M-30 44 q30 -26 60 0" stroke="#1b3023" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M118 -70 q18 30 0 40 q-18 -10 0 -40z" fill="#5aa9e6"/><path d="M-130 -40 q14 24 0 32 q-14 -8 0 -32z" fill="#5aa9e6"/>
+    </symbol>
+    <!-- the floating-spend balloon -->
+    <symbol id="balloon" viewBox="0 0 100 170">
+      <path d="M50 118 q-8 14 2 26 q10 12 -2 26" stroke="#8a93a3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M44 120 l6 -8 l6 8z" fill="#2a5fcf"/>
+      <ellipse cx="50" cy="60" rx="44" ry="54" fill="url(#brandG)"/>
+      <ellipse cx="33" cy="36" rx="10" ry="16" fill="#fff" opacity=".28" transform="rotate(-25 33 36)"/>
+      <text x="50" y="78" text-anchor="middle" font-size="52" font-weight="800" fill="#fff" font-family="-apple-system,system-ui,sans-serif">$</text>
+    </symbol>
+    <symbol id="balloon2" viewBox="0 0 100 170">
+      <path d="M50 118 q-8 14 2 26 q10 12 -2 26" stroke="#8a93a3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M44 120 l6 -8 l6 8z" fill="#2a5fcf"/>
+      <ellipse cx="50" cy="60" rx="44" ry="54" fill="url(#brandG2)"/>
+      <ellipse cx="33" cy="36" rx="10" ry="16" fill="#fff" opacity=".28" transform="rotate(-25 33 36)"/>
+      <text x="50" y="78" text-anchor="middle" font-size="52" font-weight="800" fill="#fff" font-family="-apple-system,system-ui,sans-serif">$</text>
+    </symbol>
+    <symbol id="coin" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#f3bb62"/><circle cx="30" cy="30" r="21" fill="#fdebb8"/><text x="30" y="41" text-anchor="middle" font-size="30" font-weight="800" fill="#c98a1e" font-family="-apple-system,system-ui,sans-serif">$</text></symbol>
+  </defs>
+</svg>
 
 <main>
+
+<!-- 1 · Hero -->
 <section class="wrap hero">
   <div class="copy">
-    <p class="eyebrow">Cash-flow forecasting for iPhone, Android and the&nbsp;web</p>
-    <h1>Know what's safe to spend, <span class="g">and</span> <span class="b">what's coming.</span></h1>
-    <p class="lede">Your checking balance, day by day: today, the low point, every bill on its date. New charges get one tap from you. Nothing is filed behind your back.</p>
-    <div class="stores"><a href="https://apps.apple.com/app/id6814988276"><img src="/img/app-store-badge.svg" alt="Download on the App Store" height="56"></a><a href="https://play.google.com/store/apps/details?id=app.floapp.flo"><img src="/img/google-play-badge.png" alt="Get it on Google Play" height="56"></a></div>
-    <div class="ctas"><a class="btn primary" href="https://app.floapp.app">Try Flo on the web</a><a class="btn" href="#how">How it works</a></div>
-    <p class="note">Read-only. Flo never moves money and never sees your bank password.</p>
+    <p class="eyebrow">Cash flow, day by day</p>
+    <h1>Know what's safe to spend. <span class="b">Every&nbsp;day.</span></h1>
+    <p class="lede">Flo puts every bill, paycheck and card payment on its day, so you see your checking balance before it happens.</p>
+    <div class="go desk">
+      <a class="btn primary big" href="https://app.floapp.app/?from=home-hero">Try Flo free</a>
+      <a class="getapp" href="#end">Get the app &rsaquo;</a>
+    </div>
+    <div class="go phoneonly">
+      <a class="store-main" href="https://apps.apple.com/app/id6814988276"><img class="badge" src="/img/app-store-badge.svg" alt="Download on the App Store"></a>
+      <span class="also-on">Also on <a class="store-other" href="https://play.google.com/store/apps/details?id=app.floapp.flo">Google Play</a> and <a href="https://app.floapp.app/?from=home-hero">the web</a></span>
+    </div>
+    <p class="trust"><span>Read-only through Plaid</span><span>30 days free</span><span>Then $5.99 a month</span></p>
   </div>
-  <div class="phone"><img src="/img/home-hero.png" width="393" height="852" alt="Flo's Home on an iPhone: All on track; Cash flow covered for 60 days, Spending within budget, Paying down, Savings on pace; the Cash flow card with Available now and the lowest point ahead, a note about a paycheck landing the day before a bill, extra in the next 30 days; Floating spend below"></div>
+
+  <div class="stage">
+    <svg class="ch ch-hero bob" aria-hidden="true"><use href="#cash-wink"/></svg>
+    <svg class="ch ch-balloon sway" aria-hidden="true"><use href="#balloon"/></svg>
+    
+    <div class="device">
+      <div class="ph-top"><span class="ph-pill"><span class="pl">&#8853;</span> Plan a one-off</span><b>Home</b><span class="ph-pill blue">To sort <i>3</i></span></div>
+      <div class="ph-card chk">
+        <div class="chkrow"><span class="ok">&#10003;</span><span class="cil">Cash flow</span><b>Covered for 3 months</b></div>
+        <div class="chkrow"><span class="ok">&#10003;</span><span class="cil">Spending</span><b>Within budget &middot; $62&nbsp;a&nbsp;day</b></div>
+      </div>
+      <div class="ph-card">
+        <div class="ph-row"><span class="ttl"><svg class="ico"><use href="#cash-happy"/></svg><b class="nw">Cash flow</b></span><span class="ph-link">Upcoming cash flow &rsaquo;</span></div>
+        <div class="bank"><b>Sample Bank</b> <span>as of 9:41 AM today</span></div>
+        <div class="tiles">
+          <div class="tile"><div class="k">Available now</div><div class="v">$2,840.12</div><div class="s">$2,890.12 current</div></div>
+          <div class="tile"><div class="k">Lowest, Jan&nbsp;30</div><div class="v">$412.40</div><div class="s">in the next 3 months</div></div>
+        </div>
+        <div class="seg"><span>Into next month</span><span class="on">3 months</span><span>12 months</span></div>
+        <div class="chead"><b>PROJECTED BALANCE</b><span>through Mar 31</span></div>
+        <div class="readout">Lowest &middot; Jan 30 &middot; $412</div>
+        <svg class="mini" viewBox="0 0 300 118" role="img" aria-label="Projected balance through March 31, lowest on January 30">
+          <g fill="url(#barG)">
+            <rect x="2" y="30" width="7" height="68" rx="2"/><rect x="12" y="36" width="7" height="62" rx="2"/><rect x="22" y="44" width="7" height="54" rx="2"/><rect x="32" y="56" width="7" height="42" rx="2"/><rect x="42" y="60" width="7" height="38" rx="2"/><rect x="52" y="20" width="7" height="78" rx="2"/><rect x="62" y="26" width="7" height="72" rx="2"/><rect x="72" y="34" width="7" height="64" rx="2"/><rect x="82" y="44" width="7" height="54" rx="2"/><rect x="92" y="56" width="7" height="42" rx="2"/><rect x="102" y="66" width="7" height="32" rx="2"/>
+            <rect x="122" y="22" width="7" height="76" rx="2"/><rect x="132" y="30" width="7" height="68" rx="2"/><rect x="142" y="38" width="7" height="60" rx="2"/><rect x="152" y="48" width="7" height="50" rx="2"/><rect x="162" y="18" width="7" height="80" rx="2"/><rect x="172" y="26" width="7" height="72" rx="2"/><rect x="182" y="36" width="7" height="62" rx="2"/><rect x="192" y="46" width="7" height="52" rx="2"/><rect x="202" y="54" width="7" height="44" rx="2"/><rect x="212" y="14" width="7" height="84" rx="2"/><rect x="222" y="22" width="7" height="76" rx="2"/><rect x="232" y="30" width="7" height="68" rx="2"/><rect x="242" y="40" width="7" height="58" rx="2"/><rect x="252" y="50" width="7" height="48" rx="2"/><rect x="262" y="12" width="7" height="86" rx="2"/><rect x="272" y="20" width="7" height="78" rx="2"/><rect x="282" y="28" width="7" height="70" rx="2"/><rect x="292" y="36" width="7" height="62" rx="2"/>
+          </g>
+          <rect x="112" y="78" width="7" height="20" rx="2" fill="#1d4fb8"/>
+          <line x1="115.5" x2="115.5" y1="0" y2="98" stroke="var(--sub)" stroke-width="1"/>
+          <line x1="0" x2="300" y1="86" y2="86" stroke="#c98a1e" stroke-width="1.5"/>
+          <rect x="2" y="78" width="70" height="17" rx="4" fill="var(--card)"/>
+          <text x="6" y="90" font-size="12" font-weight="700" fill="#a4730a">$300 floor</text>
+          <text x="2" y="115" font-size="12.5" fill="var(--sub)">Today</text><text x="104" y="115" font-size="12.5" fill="var(--sub)">Jan 31</text><text x="196" y="115" font-size="12.5" fill="var(--sub)">Feb 28</text><text x="299" y="115" text-anchor="end" font-size="12.5" fill="var(--sub)">Mar 31</text>
+        </svg>
+      </div>
+      <div class="ph-card">
+        <div class="ph-row"><span class="ttl"><svg class="ico tall"><use href="#balloon"/></svg><span><b>Owed on your cards</b><span class="sub">Floating spend</span></span></span><div class="owed"><b>$1,184</b><span>on them now</span></div></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<div class="wrap strip">
-  <span><b>Read-only</b> through Plaid</span>
-  <span><b>No rules</b> that file for you</span>
-  <span><b>Day by day</b>, not month by month</span>
-  <span><b>iPhone and web</b>, one account</span>
-</div>
+<!-- 2 · The problem -->
+<section class="band alt">
+  <div class="wrap center">
+    <h2>Your budget says you're fine.<br><span class="w">Your checking says $40 on the 1st.</span></h2>
+    <div class="vs">
+      <div class="vcard">
+        <svg class="ch ch-card bob" aria-hidden="true"><use href="#cash-happy"/></svg>
+        <div class="vk">Budget for January</div>
+        <div class="vv pos">$600 left</div>
+        <div class="vs-s">Counts the paycheck on the 3rd</div>
+      </div>
+      <div class="vcard warn">
+        <svg class="ch ch-card shake" aria-hidden="true"><use href="#cash-worried"/></svg>
+        <div class="vk">Checking on Jan 1</div>
+        <div class="vv low">$40</div>
+        <div class="vs-s">Rent is out. Payday isn't here yet.</div>
+      </div>
+    </div>
+    <p class="lede c">Flo shows both, so the 1st is never a surprise.</p>
+  </div>
+</section>
 
+<!-- 3 · How it works -->
 <section class="band" id="how">
-  <div class="wrap two">
-    <div class="copy">
-      <p class="eyebrow">The question at the register</p>
-      <h2>Can I pay rent on the 3rd?</h2>
-      <p class="lede">Other apps show where last month went. Flo shows what's in checking on the 3rd, with every bill and paycheck on its day, and names the low point weeks ahead.</p>
-    </div>
-    <div class="chart">
-      <img src="/img/chart.png" width="700" height="340" alt="Projected balance, a bar for each day from today through December 31">
-      <div class="days">
-        <div class="day"><div class="k">Today</div><div class="v">$4,218</div></div>
-        <div class="day"><div class="k">Lowest, Nov 1</div><div class="v">$2,214</div></div>
-        <div class="day"><div class="k">Dec 31</div><div class="v">$6,912</div></div>
-      </div>
-      <p class="note" style="margin-top:10px">Sample data.</p>
+  <div class="wrap">
+    <div class="sh2"><h2>Set up in three steps</h2><svg class="ch ch-steps sway" aria-hidden="true"><use href="#balloon"/></svg></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Link your bank</h3><p>Read-only, through Plaid. Flo never sees your login.</p></div>
+      <div class="step"><div class="n">2</div><h3>Flo builds your budget</h3><p>From what you really spend. You check it over.</p></div>
+      <div class="step"><div class="n">3</div><h3>See every day ahead</h3><p>Your balance on every day, weeks out.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="why">
-  <div class="wrap two">
-    <div class="copy">
-      <p class="eyebrow">Budget and cash flow are two different questions</p>
-      <h2>Within budget isn't the same as safe to spend.</h2>
-      <p class="lede">A budget is for the month. Your checking account lives day to day. Home shows both.</p>
-      <div class="rcs">
-        <div class="rc">
-          <div class="rc-h">The budget <span>for the month</span></div>
-          <div class="rc-l"><span>Spending money for October, after bills</span><b>$1,200</b></div>
-          <div class="rc-l"><span>Days left in October</span><b>20</b></div>
-          <div class="rc-t"><span>Within budget</span><b class="pos">$60 a day</b></div>
-        </div>
-        <div class="rc warn">
-          <div class="rc-h">Your checking account <span>until payday</span></div>
-          <div class="rc-l"><span>In checking today</span><b>$1,300</b></div>
-          <div class="rc-l"><span>Bills that come out before payday</span><b class="low">&minus;$700</b></div>
-          <div class="rc-l"><span>Left until the Nov&nbsp;3 paycheck</span><b>$600</b></div>
-          <div class="rc-l"><span>Days until that paycheck</span><b>20</b></div>
-          <div class="rc-t"><span>Avoid the overdraft</span><b class="low">$30 a day</b></div>
-        </div>
-      </div>
-      <p class="punch">The budget counts the whole month, the Nov&nbsp;3 paycheck included. Your checking account doesn't have that paycheck yet. Spend $60 a day before it lands and you're $600 under on Nov&nbsp;1.</p>
-    </div>
-    <div class="phone home" role="img" aria-label="Flo's Home check-in: Cash flow dips Nov 1, $600 under; Spending within budget at $60 a day, avoid the overdraft at $30 a day; Savings on pace">
-      <div class="ph-top"><span class="ph-pill">+ Float it in</span><b>Home</b><span class="ph-pill">To sort</span></div>
-      <div class="ph-card checkin">
-        <div class="ci"><span class="dot warn"></span><div><div class="ci-l">Cash flow</div><div class="ci-t warn">Dips Nov 1 &middot; $600 under $0</div><div class="ci-s">Paycheck lands Nov 3</div></div></div>
-        <div class="ci"><span class="dot warn"></span><div><div class="ci-l">Spending</div><div class="ci-t">Within budget &middot; $60 a day</div><div class="ci-hi">Avoid the overdraft: $30 a day</div></div></div>
-        <div class="ci"><span class="dot"></span><div><div class="ci-l">Savings</div><div class="ci-t">On pace &middot; 2 months ahead of goal</div></div></div>
-      </div>
-      <div class="ph-card ghost"><div class="ph-row"><b>Cash flow</b><span class="ph-link">Upcoming cash flow &rsaquo;</span></div><div class="ph-bank">Sample Checking &middot; as of 9:41 today</div></div>
-      <p class="note" style="text-align:center">Sample data.</p>
-    </div>
-  </div>
-</section>
-
+<!-- 4 · What you'll see -->
 <section class="band alt">
   <div class="wrap">
-    <p class="eyebrow">What people give up on</p>
-    <h2>Four things budgeting apps get wrong</h2>
-    <div class="pairs">
-      <article class="pair">
-        <div>
-          <div class="q">"It filed my lunch as groceries.&nbsp;Again."<small>Heard about every app that sorts for you</small></div>
-          <h3>Flo shows, you decide</h3>
-          <p>Flo's guess is lit. One tap files it. Untick what's wrong and Flo asks. No rules, nothing filed for you.</p>
+    <h2>What you'll see</h2>
+    <div class="feats">
+      <figure>
+        <div class="dc">
+          <div class="mh"><span>TRANSACTION</span><span>BALANCE</span></div>
+          <div class="mr"><span class="md">Jan 28</span><span class="mn"><b>Rent</b><span><i class="tg acc">Upcoming</i> Housing</span></span><span class="mv"><b>&minus;$1,450.00</b><span>$862.40</span></span></div>
+          <div class="mr"><span class="md">Jan 29</span><span class="mn"><b>Groceries</b><span><i class="tg acc">Upcoming</i> Spending money</span></span><span class="mv"><b>&minus;$150.00</b><span>$712.40</span></span></div>
+          <div class="mr lo"><span class="md">Jan 30</span><span class="mn"><b>Car loan</b><span><i class="tg lowtag">Lowest</i> Loan payment</span></span><span class="mv"><b>&minus;$300.00</b><span>$412.40</span></span></div>
+          <div class="mr"><span class="md">Feb 1</span><span class="mn"><b>Paycheck</b><span><i class="tg acc">Upcoming</i> Paycheck</span></span><span class="mv"><b class="pos">+$2,140.00</b><span>$2,552.40</span></span></div>
         </div>
-        <div class="shot plain"><img src="/img/sort-groceries.png" width="718" height="628" loading="lazy" alt="A sorting card: These look like Groceries, seven charges at one shop, with the subscription found among them sorted separately. One button: File it as Groceries."></div>
-      </article>
-      <article class="pair">
-        <div>
-          <div class="q">"Will I have enough on the&nbsp;1st?"<small>The question a monthly budget can't answer</small></div>
-          <h3>A balance for every day</h3>
-          <p>Every paycheck and bill on its day, run forward from today's balance. The low point is named, and one line says you're covered.</p>
+        <figcaption><b>Your low point, named</b><span>The day your balance is lowest, weeks ahead.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="dc rel">
+          <svg class="ch ch-tie sway" aria-hidden="true"><use href="#balloon"/></svg>
+          <div class="ph-row"><span class="ttl"><span><b class="dc-b">Owed on your cards</b><span class="sub">Floating spend</span></span></span><div class="owed"><b>$1,184</b><span>on them now</span></div></div>
+          <div class="dc-k">STATEMENT DUE</div>
+          <div class="cr due"><div class="dt"><span>JAN</span><b>14</b></div><div class="cn"><b>Travel Card</b><span class="pos">&#10003; Pay now &middot; leaves $2,198</span></div><b class="ca acc">$642</b></div>
+          <div class="dc-k">STILL OPEN</div>
+          <div class="cr"><div class="cn"><b>Everyday Card, next due Feb&nbsp;16</b><span>Closes Jan 22</span></div><div class="ab"><span>about</span><b>$542</b></div></div>
         </div>
-        <div class="shot plain"><img src="/img/cash-flow-card.png" width="720" height="707" loading="lazy" alt="Home's cash flow card: Cash flow covered for 60 days; Sample Bank, $6,586 available now, $6,636 current, lowest $1,510 on Dec 14; and the projected balance, one bar per day, through December 31"></div>
-      </article>
-      <article class="pair">
-        <div>
-          <div class="q">"I never know what's on my card until the bill&nbsp;hits."<small>And in most apps the payment itself becomes a puzzle</small></div>
-          <h3>Floating spend</h3>
-          <p>What's on your cards and not paid yet, by the month it's due, already counted in your cash flow. No surprise on payment day.</p>
+        <figcaption><b>Card spend, counted early</b><span>What's on your cards is in your cash flow before the bill.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="dc">
+          <div class="sr1"><i class="tg pos">Matched</i><span>Jan 12</span></div>
+          <div class="sr2"><b>Power Co</b><b>&minus;$112.00</b></div>
+          <div class="an"><span class="ar">&rarr;</span><div><b>Electric</b><span>your line due Jan 12, $14 more than planned</span></div></div>
+          <div class="bt"><span class="b1">Yes</span><span>Change</span></div>
         </div>
-        <div class="shot plain"><img src="/img/floating-spend.png" width="720" height="600" loading="lazy" alt="Floating spend: $1,284 unpaid on cards, the card payment due Oct 14, and what floats into November and December"></div>
-      </article>
-      <article class="pair">
-        <div>
-          <div class="q">"The power bill is never the same&nbsp;twice."<small>So most apps call it late, or make you fix it by hand</small></div>
-          <h3>Bills matched to what posts</h3>
-          <p>The charge lands, the bill is paid, whatever the amount. One that comes in different asks once, in plain words. A bill charged a second time in a month gets caught too: charged twice, or a new subscription?</p>
+        <figcaption><b>Bills that change, handled</b><span>The power bill lands, the bill is paid, whatever the amount.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="dc">
+          <div class="sr1"><i class="tg acc">New charge</i><span>Jan 9</span></div>
+          <div class="sr2"><b>Sample Diner</b><b>&minus;$43.00</b></div>
+          <div class="an"><span class="ar">&rarr;</span><div><b>Restaurants</b><span>last time &middot; $120 left this month</span></div></div>
+          <div class="bt"><span class="b1">Yes</span><span>Change</span></div>
         </div>
-        <div class="shot plain"><img src="/img/bill-power.png" width="718" height="382" loading="lazy" alt="A To sort card: Power Co, planned at $98, came in at $110 on Sep 12, $12 more than planned. Yes, or Change."></div>
-      </article>
+        <figcaption><b>One tap for new charges</b><span>Flo's guess is ready. Yes, or Change.</span></figcaption>
+      </figure>
     </div>
+    <p class="more">Also: savings goals, partners on one budget, work expenses, Insights.</p>
   </div>
 </section>
 
+<!-- 5 · Safe and private -->
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow">Setup</p>
-    <h2>A budget built from what you really spent</h2>
-    <div class="steps">
-      <div class="step"><div class="n">First</div><h3>Sort three months</h3><p>Grouped by place, sure ones first. Untick what's wrong, file the rest in one tap.</p></div>
-      <div class="step"><div class="n">Then</div><h3>Flo fills in the budget</h3><p>Bills on their day, spending money by category, paychecks on schedule. Yearly bills it hasn't seen yet show as guesses.</p></div>
-      <div class="step"><div class="n">After</div><h3>One tap a day</h3><p>New charges wait in To sort with Flo's answer on the card. Yes, or Change.</p></div>
-    </div>
-    <div class="shots">
-      <figure><div class="shot plain"><img src="/img/sort-place.png" width="718" height="952" loading="lazy" alt="One place at a time: Sample Pest, three charges, with Pest Control lit as Flo's guess"></div><figcaption>Flo's guess, lit. One tap.</figcaption></figure>
-      <figure><div class="shot plain"><img src="/img/budget-month.png" width="720" height="590" loading="lazy" alt="Budget: October, planned and heading, bills left and spending left"></div><figcaption>Budget, month by month.</figcaption></figure>
-      <figure><div class="shot plain"><img src="/img/to-sort-diner.png" width="718" height="352" loading="lazy" alt="A To sort card: New charge, Sample Diner, $43. Flo's answer: Restaurants, last time. Yes, or Change."></div><figcaption>A new charge, Flo's answer, one tap.</figcaption></figure>
-    </div>
-    <p class="note" style="margin-top:18px;text-align:center">Screens show sample data.</p>
+    <div class="safehead"><h2>Your money stays yours</h2><svg class="ch ch-safe bob" aria-hidden="true"><use href="#cash-happy"/></svg></div>
+    <ul class="safe">
+      <li><b>Read-only.</b> Flo can't move money.</li>
+      <li><b>Never sees your login.</b> Banks connect through Plaid.</li>
+      <li><b>Only your email.</b> No name, no phone number.</li>
+      <li><b>Never sold.</b> Never used for ads.</li>
+      <li><b>AI only if you say yes.</b> Off until you turn it on.</li>
+      <li><b>Disconnect any time.</b> Right from Settings.</li>
+    </ul>
   </div>
 </section>
 
-<section class="band alt">
+<!-- 6 · Price -->
+<section class="band alt" id="get">
   <div class="wrap">
-    <p class="eyebrow">Your bank</p>
-    <h2>Read-only, through Plaid</h2>
-    <div class="plain" style="margin-top:20px">
-      <p>Balances and transactions from US banks, credit unions and brokerages. Apple Card, Apple Cash and Apple Savings from Wallet.</p>
-      <p>If a bank stops sending, Flo tells you and holds the numbers it had. It never moves money and never sees your login.</p>
-    </div>
-    <div class="also">
-      <div><b>Savings goals</b><span>A goal, a date, on pace or not.</span></div>
-      <div><b>Work expenses</b><span>Paid-back spending stays out of your budget.</span></div>
-      <div><b>Partners</b><span>One budget, each links their own banks.</span></div>
-      <div><b>Insights</b><span>Where it went, down to every charge.</span></div>
-      <div><b>Smarter sorting</b><span>Optional AI for unfamiliar names, with a subscription. Off until you say&nbsp;yes.</span></div>
-      <div><b>Phone or computer</b><span>iPhone, or any browser at <a href="https://app.floapp.app">app.floapp.app</a>. One account.</span></div>
+    <div class="sh2"><h2>One simple price</h2><svg class="ch ch-steps sway2" aria-hidden="true"><use href="#balloon2"/></svg></div>
+    <div class="prices">
+      <div class="pc"><div class="pk">Free</div><div class="pv">$0</div><p>Track by hand, without linking a bank.</p></div>
+      <div class="pc main">
+        <svg class="ch ch-price bob" aria-hidden="true"><use href="#cash-wink"/></svg>
+                <div class="pk">Flo</div><div class="pv">$5.99<small> a month</small></div><div class="py">or $59.99 a year</div><p>Links your banks. Smarter sorting included. One plan covers your household.</p><div class="pt">30 days free</div></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="name">
-  <div class="wrap">
-    <p class="eyebrow">Why it's called Flo</p>
-    <h2>Four words in the name</h2>
-    <div class="name">
-      <div><b>flow</b><span>Your cash, today and a year out.</span></div>
-      <div><b>float</b><span>What's on your cards, and when it's due.</span></div>
-      <div><b>floor</b><span>The balance you won't go under.</span></div>
-      <div><b>flourish</b><span>Savings with a goal and a date.</span></div>
-    </div>
+<!-- 7 · Questions -->
+<section class="band">
+  <div class="wrap narrow">
+    <div class="sh2"><h2>Questions</h2><svg class="ch ch-q sway2" aria-hidden="true"><use href="#balloon2"/></svg></div>
+    <details><summary>Can Flo move my money?</summary><p>No. Read-only by design. Banks connect through Plaid, and on iPhone, Apple Card, Apple Cash and Apple Savings link from Wallet. Flo never sees your bank login. Disconnect anything in Settings.</p></details>
+    <details><summary>Does Flo file charges for me?</summary><p>No. Flo shows its best guess and you decide, one tap per place. No automatic rules.</p></details>
+    <details><summary>Does Flo use AI?</summary><p>Only if you turn on Smarter sorting, which comes with a subscription. It sends business names, their website and the city and state of a charge when your bank gives them, your categories, amounts and how often. Never your email, account numbers, balances or payments to people. Anthropic's Claude, which doesn't train on&nbsp;it.</p></details>
+    <details><summary>What do notifications say?</summary><p>Three, all optional: heading under your floor in the next two weeks, a card payment due in three days, a bank that stopped syncing. Flo also tells you about your account itself, like a subscription ending. None shows an amount.</p></details>
+    <details><summary>Who makes it?</summary><p>Flo is built by JustJoshin LLC in Greenville, South Carolina. <a href="/about">More about us.</a></p></details>
   </div>
 </section>
 
-<section class="band alt" id="faq">
-  <div class="wrap">
-    <h2>Questions</h2>
-    <div style="margin-top:16px">
-      <details><summary>How does Flo connect to my accounts?</summary><p>Through Plaid, read-only. On iPhone, Apple Card, Apple Cash and Apple Savings link from Wallet. Flo never sees your bank login. Disconnect anything in Settings.</p></details>
-      <details><summary>Does Flo file transactions for me?</summary><p>No. Flo shows its best guess; you decide, one tap per place. No automatic rules.</p></details>
-      <details><summary>Can Flo move my money?</summary><p>No. Read-only by design.</p></details>
-      <details><summary>Does Flo use AI?</summary><p>Only if you turn on Smarter sorting, which comes with a subscription. It sends business names, their website and the city and state of a charge when your bank gives them, your categories, amounts and how often. Never your email, account numbers, balances or payments to people. Anthropic's Claude, which doesn't train on&nbsp;it.</p></details>
-      <details><summary>What do notifications say?</summary><p>Three, all optional: heading under your floor in the next two weeks, a card payment due in three days, a bank that stopped syncing. Flo also tells you about your account itself, like a subscription ending. None shows an amount.</p></details>
-      <details><summary>What does it cost?</summary><p>Tracking by hand is free. A subscription is $5.99 a month or $59.99 a year. It links your banks and includes Smarter sorting, and one covers your whole&nbsp;household.</p></details>
-      <details><summary>When is it available?</summary><p>Now, on the <a href="https://apps.apple.com/app/id6814988276">App Store</a>, <a href="https://play.google.com/store/apps/details?id=app.floapp.flo">Google Play</a> and the web at <a href="https://app.floapp.app">app.floapp.app</a>.</p></details>
-      <details><summary>Who makes it?</summary><p>Flo is built by JustJoshin LLC in Greenville, South Carolina. <a href="/about">More about us.</a></p></details>
+<!-- 8 · Final button -->
+<section class="band alt finale" id="end">
+  <div class="wrap center">
+    <div class="party">
+      <svg class="ch ch-b1 sway" aria-hidden="true"><use href="#balloon"/></svg>
+      <svg class="ch ch-end bob" aria-hidden="true"><use href="#cash-wink"/></svg>
+      <svg class="ch ch-b2 sway2" aria-hidden="true"><use href="#balloon2"/></svg>
     </div>
+    <h2>Know what's safe to spend. <span class="b">Every&nbsp;day.</span></h2>
+    <div class="go desk c"><a class="btn primary big" href="https://app.floapp.app/?from=home-end">Try Flo free</a></div>
+    <div class="stores c"><a href="https://apps.apple.com/app/id6814988276"><img src="/img/app-store-badge.svg" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=app.floapp.flo"><img src="/img/google-play-badge.png" alt="Get it on Google Play"></a></div>
+    <p class="trust c"><span>Read-only through Plaid</span><span>30 days free</span><span>Then $5.99 a month</span></p>
   </div>
 </section>
+
 </main>
 
 <footer class="wrap">
   <p>&copy; 2026 JustJoshin LLC &middot; Greenville, South Carolina &middot; Flo and Flo Forecast are products of JustJoshin LLC.</p>
   <div class="fl"><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a class="ig" href="https://www.instagram.com/floforecast/" target="_blank" rel="noopener" aria-label="Flo on Instagram, @floforecast"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@floforecast</a><a class="ig" href="https://www.facebook.com/floforecast" target="_blank" rel="noopener" aria-label="Flo Forecast on Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a></div>
 </footer>
+<script>
+/* On an Android phone the Google Play badge leads, and the App Store becomes the link. */
+if (/Android/i.test(navigator.userAgent)) {
+  var m = document.querySelector('.store-main'), o = document.querySelector('.store-other');
+  if (m && o) { m.href = "https://play.google.com/store/apps/details?id=app.floapp.flo"; m.innerHTML = '<img class="badge" src="/img/google-play-badge.png" alt="Get it on Google Play">'; o.href = "https://apps.apple.com/app/id6814988276"; o.textContent = "the App Store"; }
+}
+</script>
 </body>
 </html>
