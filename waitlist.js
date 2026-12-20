@@ -1,6 +1,6 @@
 (function () {
   var URL = "https://ewnsrtnmvqhnxsyanask.supabase.co/rest/v1/waitlist";
-  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3bnNydG5tdnFobnhzeWFuYXNrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MTA0MzAsImV4cCI6MjEwNDk4NjQzMH0.jkSIK6ZO9oT6iNNEtUumfCq61F2h_Y55lomoqpA_fpY";
+  var KEY = "sb_publishable_p3k3evJrII9KRS-4sL6Txg_yhGjDAaD";
   var mount = document.getElementById("flo-waitlist");
   if (!mount) return;
   var source = mount.getAttribute("data-source") || location.pathname.replace(/\W+/g, "") || "home";
@@ -23,7 +23,7 @@
     if (form.company.value || Date.now() - shown < 1500) { say("You're on the list. Watch your inbox.", "ok"); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("That email doesn't look right.", "bad"); input.focus(); return; }
     button.disabled = true; say("Adding you...");
-    fetch(URL, { method: "POST", headers: { "apikey": KEY, "Authorization": "Bearer " + KEY,
+    fetch(URL, { method: "POST", headers: { "apikey": KEY,
       "Content-Type": "application/json", "Prefer": "return=minimal" },
       body: JSON.stringify({ email: email, source: source }) })
     .then(function (r) {
