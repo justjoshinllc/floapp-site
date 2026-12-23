@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://floapp.app/</loc></url>
   <url><loc>https://floapp.app/about</loc></url>
+  <url><loc>https://floapp.app/compare</loc></url>
+  <url><loc>https://floapp.app/flo-vs-simplifi</loc></url>
   <url><loc>https://floapp.app/support</loc></url>
   <url><loc>https://floapp.app/delete-account</loc></url>
   <url><loc>https://floapp.app/privacy</loc></url>

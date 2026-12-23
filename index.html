@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flo · Know what's safe to spend. Every day.</title>
-<meta name="description" content="Flo puts every bill, paycheck and card payment on its day, so you see your checking balance before it happens. Read-only through Plaid. 30 days free, then $5.99 a month. On iPhone, Android and the web.">
+<title>Flo Forecast Budget App: Your Budget, Day by Day</title>
+<meta name="description" content="Flo Forecast is an affordable budget app that shows your budget day by day. See every bill and paycheck on its day and know what's safe to spend. Free to track by hand. $5.99 a month to link your banks, with 30 days free.">
 <link rel="canonical" href="https://floapp.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='gBrand' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%230f8a4b'/%3E%3Cstop offset='1' stop-color='%232f6feb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 14 C 19.1 6, 28.9 22, 43 14' fill='none' stroke='url(%23gBrand)' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M5 25 C 19.1 17, 28.9 33, 43 25' fill='none' stroke='url(%23gBrand)' stroke-width='4' stroke-linecap='round' opacity='.6'/%3E%3Cpath d='M5 36 C 19.1 28, 28.9 44, 43 36' fill='none' stroke='url(%23gBrand)' stroke-width='3' stroke-linecap='round' opacity='.3'/%3E%3C/svg%3E">
-<meta property="og:title" content="Flo · Know what's safe to spend. Every day.">
-<meta property="og:description" content="Flo puts every bill, paycheck and card payment on its day, so you see your checking balance before it happens.">
+<meta property="og:title" content="Flo Forecast Budget App: Your Budget, Day by Day">
+<meta property="og:description" content="Your budget finally makes sense. See every bill and paycheck on its day, and know what's safe to spend.">
 <meta property="og:url" content="https://floapp.app/">
-<meta property="og:site_name" content="Flo">
+<meta property="og:site_name" content="Flo Forecast">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Flo Forecast", "alternateName": ["Flo", "floapp.app"], "url": "https://floapp.app/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Flo Forecast", "description": "An affordable budget app that shows your budget day by day, before payday.", "url": "https://floapp.app/", "image": "https://floapp.app/img/home-hero.png", "applicationCategory": "FinanceApplication", "operatingSystem": "iOS, Android, Web", "downloadUrl": ["https://apps.apple.com/app/id6814988276", "https://play.google.com/store/apps/details?id=app.floapp.flo"], "offers": [{"@type": "Offer", "name": "Track by hand", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Flo Monthly", "price": "5.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Flo Yearly", "price": "59.99", "priceCurrency": "USD"}], "publisher": {"@type": "Organization", "name": "JustJoshin LLC", "url": "https://floapp.app/about", "sameAs": ["https://www.instagram.com/floforecast/", "https://www.facebook.com/floforecast"]}}</script>
 <meta property="og:image" content="https://floapp.app/img/home-hero.png">
 <style>
 /* The homepage carries its own styles: the other pages share style.css. Same tokens,
@@ -293,9 +295,13 @@ h2 .w{color:var(--warn-ink)}
 .safe li b{display:block;color:var(--ink);font-size:18px}
 
 /* price */
-.prices{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;max-width:660px;margin-top:24px}
+.prices{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin-top:24px}
 .pc{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:20px 22px;display:grid;gap:6px;align-content:start}
-.pc.main{border:2px solid var(--accent);background:var(--card)}
+.pc.main{border:2px solid var(--accent);background:var(--card);grid-template-columns:auto 1fr;gap:20px 44px;align-items:center}
+.pc.main .pcost{display:grid;gap:6px;justify-items:start}
+.incl{list-style:none;margin:0;padding:0 0 0 44px;border-left:1px solid var(--line);display:grid;gap:10px;font-size:17px}
+.incl li{position:relative;padding-left:26px}
+.incl li::before{content:"\2713";position:absolute;left:0;color:var(--pos);font-weight:800}
 .ch-price{width:110px;height:80px;right:-30px;top:-46px;--r:12deg}
 .ptw{position:relative;justify-self:start}
 .ch-pt{width:38px;height:64px;left:-4px;top:-58px}
@@ -304,7 +310,8 @@ h2 .w{color:var(--warn-ink)}
 .pv{font-size:34px;font-weight:800;letter-spacing:-.02em}
 .pv small{font-size:18px;font-weight:600;color:var(--sub)}
 .py{color:var(--sub);font-size:16px;margin-top:-4px}
-.pc p{color:var(--sub);font-size:17px}
+.pc p{color:var(--sub);font-size:17px;text-wrap:balance}
+@media (max-width:1160px){.ch-price{right:-6px}}
 .pt{justify-self:start;background:var(--pos-weak);color:var(--pos);font-weight:700;font-size:15px;border-radius:8px;padding:4px 10px;margin-top:4px}
 
 .sh2{position:relative;display:flex;align-items:flex-end;gap:14px}
@@ -347,6 +354,8 @@ main{overflow-x:clip}
   .feats{grid-template-columns:1fr}
   .safe{grid-template-columns:1fr}
   .prices{grid-template-columns:1fr;gap:40px}
+  .pc.main{grid-template-columns:1fr;gap:16px}
+  .incl{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}
   .vv{font-size:30px}
   .stage{width:min(100% - 40px,390px)}
   .ch-hero{width:110px;height:80px;left:auto;right:-14px;bottom:-62px;top:auto;--r:10deg}
@@ -422,9 +431,10 @@ main{overflow-x:clip}
 <!-- 1 · Hero -->
 <section class="wrap hero">
   <div class="copy">
-    <p class="eyebrow">Cash flow, day by day</p>
-    <h1>Know what's safe to spend. <span class="b">Every&nbsp;day.</span></h1>
-    <p class="lede">Flo puts every bill, paycheck and card payment on its day, so you see your checking balance before it happens.</p>
+    <p class="eyebrow">Flo Forecast · affordable budget app</p>
+    <h1>Your budget finally makes sense. <span class="b" style="display:block">Day&nbsp;by&nbsp;day.</span></h1>
+    <p class="lede">See every bill and paycheck on its day, and know what's safe to spend.</p>
+    <p class="lede" style="color:var(--ink);font-weight:600;text-wrap:balance">For anyone who checks their balance before paying a bill.</p>
     <div class="go desk">
       <a class="btn primary big" href="https://app.floapp.app/?from=home-hero">Try Flo free</a>
       <a class="getapp" href="#end">Get the app &rsaquo;</a>
@@ -433,7 +443,7 @@ main{overflow-x:clip}
       <a class="store-main" href="https://apps.apple.com/app/id6814988276"><img class="badge" src="/img/app-store-badge.svg" alt="Download on the App Store"></a>
       <span class="also-on">Also on <a class="store-other" href="https://play.google.com/store/apps/details?id=app.floapp.flo">Google Play</a> and <a href="https://app.floapp.app/?from=home-hero">the web</a></span>
     </div>
-    <p class="trust"><span>Read-only through Plaid</span><span>30 days free</span><span>Then $5.99 a month</span></p>
+    <p class="trust" style="max-width:480px"><span>30 days free</span><span>Then $5.99 a month</span><span>No price jump in year two</span><span>Flo can't move your money</span></p>
   </div>
 
   <div class="stage">
@@ -479,19 +489,19 @@ main{overflow-x:clip}
 <!-- 2 · The problem -->
 <section class="band alt">
   <div class="wrap center">
-    <h2>Your budget says you're fine.<br><span class="w">Your checking says $40 on the 1st.</span></h2>
+    <h2>A monthly budget says you're fine.<br><span class="w">Your bank balance says you're low: $40&nbsp;left on&nbsp;the&nbsp;1st.</span></h2>
     <div class="vs">
       <div class="vcard">
         <svg class="ch ch-card bob" aria-hidden="true"><use href="#cash-happy"/></svg>
         <div class="vk">Budget for January</div>
         <div class="vv pos">$600 left</div>
-        <div class="vs-s">Counts the paycheck on the 3rd</div>
+        <div class="vs-s">Counts your paycheck on the 3rd</div>
       </div>
       <div class="vcard warn">
         <svg class="ch ch-card shake" aria-hidden="true"><use href="#cash-worried"/></svg>
-        <div class="vk">Checking on Jan 1</div>
-        <div class="vv low">$40</div>
-        <div class="vs-s">Rent is out. Payday isn't here yet.</div>
+        <div class="vk">Bank balance on Jan 1</div>
+        <div class="vv low">$40 left</div>
+        <div class="vs-s">Rent is out. Payday is the 3rd.</div>
       </div>
     </div>
     <p class="lede c">Flo shows both, so the 1st is never a surprise.</p>
@@ -505,7 +515,7 @@ main{overflow-x:clip}
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Link your bank</h3><p>Read-only, through Plaid. Flo never sees your login.</p></div>
       <div class="step"><div class="n">2</div><h3>Flo builds your budget</h3><p>From what you really spend. You check it over.</p></div>
-      <div class="step"><div class="n">3</div><h3>See every day ahead</h3><p>Your balance on every day, weeks out.</p></div>
+      <div class="step"><div class="n">3</div><h3>See every day ahead</h3><p>Know what's left after each bill, before you pay it.</p></div>
     </div>
   </div>
 </section>
@@ -513,7 +523,7 @@ main{overflow-x:clip}
 <!-- 4 · What you'll see -->
 <section class="band alt">
   <div class="wrap">
-    <h2>What you'll see</h2>
+    <h2>How Flo helps</h2>
     <div class="feats">
       <figure>
         <div class="dc">
@@ -523,7 +533,7 @@ main{overflow-x:clip}
           <div class="mr lo"><span class="md">Jan 30</span><span class="mn"><b>Car loan</b><span><i class="tg lowtag">Lowest</i> Loan payment</span></span><span class="mv"><b>&minus;$300.00</b><span>$412.40</span></span></div>
           <div class="mr"><span class="md">Feb 1</span><span class="mn"><b>Paycheck</b><span><i class="tg acc">Upcoming</i> Paycheck</span></span><span class="mv"><b class="pos">+$2,140.00</b><span>$2,552.40</span></span></div>
         </div>
-        <figcaption><b>Your low point, named</b><span>The day your balance is lowest, weeks ahead.</span></figcaption>
+        <figcaption><b>Know your tightest day</b><span>See it weeks ahead, while there's time to fix it.</span></figcaption>
       </figure>
       <figure>
         <div class="dc rel">
@@ -534,7 +544,7 @@ main{overflow-x:clip}
           <div class="dc-k">STILL OPEN</div>
           <div class="cr"><div class="cn"><b>Everyday Card, next due Feb&nbsp;16</b><span>Closes Jan 22</span></div><div class="ab"><span>about</span><b>$542</b></div></div>
         </div>
-        <figcaption><b>Card spend, counted early</b><span>What's on your cards is in your cash flow before the bill.</span></figcaption>
+        <figcaption><b>No surprise card bills</b><span>What you put on a card is counted before it's due.</span></figcaption>
       </figure>
       <figure>
         <div class="dc">
@@ -543,7 +553,7 @@ main{overflow-x:clip}
           <div class="an"><span class="ar">&rarr;</span><div><b>Electric</b><span>your line due Jan 12, $14 more than planned</span></div></div>
           <div class="bt"><span class="b1">Yes</span><span>Change</span></div>
         </div>
-        <figcaption><b>Bills that change, handled</b><span>The power bill lands, the bill is paid, whatever the amount.</span></figcaption>
+        <figcaption><b>Bills that change</b><span>Power bill higher this month? Flo updates the days ahead.</span></figcaption>
       </figure>
       <figure>
         <div class="dc">
@@ -552,10 +562,10 @@ main{overflow-x:clip}
           <div class="an"><span class="ar">&rarr;</span><div><b>Restaurants</b><span>last time &middot; $120 left this month</span></div></div>
           <div class="bt"><span class="b1">Yes</span><span>Change</span></div>
         </div>
-        <figcaption><b>One tap for new charges</b><span>Flo's guess is ready. Yes, or Change.</span></figcaption>
+        <figcaption><b>Keep up with one tap</b><span>Flo guesses where a charge goes. You say yes, or change it.</span></figcaption>
       </figure>
     </div>
-    <p class="more">Also: savings goals, partners on one budget, work expenses, Insights.</p>
+    <p class="more">Also: a plan to pay off debt, savings goals, investments and net worth, one budget for your household, and work expenses.</p>
   </div>
 </section>
 
@@ -582,8 +592,10 @@ main{overflow-x:clip}
       <div class="pc"><div class="pk">Free</div><div class="pv">$0</div><p>Track by hand, without linking a bank.</p></div>
       <div class="pc main">
         <svg class="ch ch-price bob" aria-hidden="true"><use href="#cash-wink"/></svg>
-                <div class="pk">Flo</div><div class="pv">$5.99<small> a month</small></div><div class="py">or $59.99 a year</div><p>Links your banks. Smarter sorting included. One plan covers your household.</p><div class="pt">30 days free</div></div>
+                <div class="pcost"><div class="pk">Flo</div><div class="pv">$5.99<small> a month</small></div><div class="py">or $59.99 a year</div><div class="pt">30 days free</div></div>
+        <ul class="incl"><li>Links your banks</li><li>Builds your budget</li><li>One plan covers your household</li><li>No price jump in year two</li></ul></div>
     </div>
+    <p style="margin-top:20px"><a href="/compare" style="font-weight:600">See how Flo compares with other apps &rsaquo;</a></p>
   </div>
 </section>
 
@@ -591,10 +603,12 @@ main{overflow-x:clip}
 <section class="band">
   <div class="wrap narrow">
     <div class="sh2"><h2>Questions</h2><svg class="ch ch-q sway2" aria-hidden="true"><use href="#balloon2"/></svg></div>
+    <details><summary>How is Flo different from other budget apps?</summary><p>Most add up your month. Flo shows your checking balance on each day ahead, with your bills, paychecks and everyday spending in it, so you can spot a tight day before it comes. <a href="/compare">See how Flo compares.</a></p></details>
+    <details><summary>Can Flo show me if I'll overdraft before payday?</summary><p>Yes. Flo shows your checking balance on every day ahead, using the bills and paychecks in your budget. If a bill lands before your paycheck, you see the day and how low you'd go.</p></details>
     <details><summary>Can Flo move my money?</summary><p>No. Read-only by design. Banks connect through Plaid, and on iPhone, Apple Card, Apple Cash and Apple Savings link from Wallet. Flo never sees your bank login. Disconnect anything in Settings.</p></details>
-    <details><summary>Does Flo file charges for me?</summary><p>No. Flo shows its best guess and you decide, one tap per place. No automatic rules.</p></details>
+    <details><summary>Do I have to type in every charge?</summary><p>Not if you link a bank. New charges come in on their own. Flo shows its best guess for each one, and you tap Yes or change it.</p></details>
     <details><summary>Does Flo use AI?</summary><p>Only if you turn on Smarter sorting, which comes with a subscription. It sends business names, their website and the city and state of a charge when your bank gives them, your categories, amounts and how often. Never your email, account numbers, balances or payments to people. Anthropic's Claude, which doesn't train on&nbsp;it.</p></details>
-    <details><summary>What do notifications say?</summary><p>Three, all optional: heading under your floor in the next two weeks, a card payment due in three days, a bank that stopped syncing. Flo also tells you about your account itself, like a subscription ending. None shows an amount.</p></details>
+    <details><summary>Will Flo warn me?</summary><p>Yes, on your phone, if you want it to. It can tell you when your balance is heading below your floor, a card payment is due, a bank needs you to sign in again, or it's been a week and you have charges to sort. You pick which ones. None shows an amount.</p></details>
     <details><summary>Who makes it?</summary><p>Flo is built by JustJoshin LLC in Greenville, South Carolina. <a href="/about">More about us.</a></p></details>
   </div>
 </section>
@@ -610,7 +624,7 @@ main{overflow-x:clip}
     <h2>Know what's safe to spend. <span class="b">Every&nbsp;day.</span></h2>
     <div class="go desk c"><a class="btn primary big" href="https://app.floapp.app/?from=home-end">Try Flo free</a></div>
     <div class="stores c"><a href="https://apps.apple.com/app/id6814988276"><img src="/img/app-store-badge.svg" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=app.floapp.flo"><img src="/img/google-play-badge.png" alt="Get it on Google Play"></a></div>
-    <p class="trust c"><span>Read-only through Plaid</span><span>30 days free</span><span>Then $5.99 a month</span></p>
+    <p class="trust c"><span>Flo can't move your money</span><span>30 days free</span><span>Then $5.99 a month</span></p>
   </div>
 </section>
 
@@ -618,7 +632,7 @@ main{overflow-x:clip}
 
 <footer class="wrap">
   <p>&copy; 2026 JustJoshin LLC &middot; Greenville, South Carolina &middot; Flo and Flo Forecast are products of JustJoshin LLC.</p>
-  <div class="fl"><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a class="ig" href="https://www.instagram.com/floforecast/" target="_blank" rel="noopener" aria-label="Flo on Instagram, @floforecast"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@floforecast</a><a class="ig" href="https://www.facebook.com/floforecast" target="_blank" rel="noopener" aria-label="Flo Forecast on Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a></div>
+  <div class="fl"><a href="/about">About</a><a href="/compare">Compare</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a class="ig" href="https://www.instagram.com/floforecast/" target="_blank" rel="noopener" aria-label="Flo on Instagram, @floforecast"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@floforecast</a><a class="ig" href="https://www.facebook.com/floforecast" target="_blank" rel="noopener" aria-label="Flo Forecast on Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a></div>
 </footer>
 <script>
 /* On an Android phone the Google Play badge leads, and the App Store becomes the link. */
